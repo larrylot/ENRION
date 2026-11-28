@@ -80,3 +80,17 @@ Resolved image ID: `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c004
 
 See [Lab 03](../labs/03-os-containment/README.md) for the experiment design and
 limitations. This is a historical CI capture, not assurance for later versions.
+
+
+## Lab 04 Authority Engine — 28 November 2026
+
+[CI run 46164669214, Linux / Python 3.11](https://github.com/larrylot/ENRION/actions/runs/46164669214/job/141039441693),
+commit `64280d492229a1fafb913dbea1fc79022c139aa0`, reported 67 passing tests.
+The authority demonstration observed all ten expected sequential outcomes.
+Eight concurrent requests using the same approval yielded one allowed execution
+and seven replay denials. Two synthetic receipts were recorded across the entire
+demonstration and 30 in-memory events were emitted. The runner and reviewer are
+trusted inputs. This does not establish durable or distributed replay protection,
+human authentication, independent effects or production security.
+
+See [Lab 04](../labs/04-authority-engine/README.md) for commands and limitations.
