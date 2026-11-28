@@ -8,14 +8,14 @@ Implemented: vulnerable Lab 01, defended Lab 02, synthetic fixtures, versioned l
 policy, structured decision events, synchronous stop, regression tests, threat
 model and governance mapping, plus the Mission Control portal and first Blackbox
 capture/reconstruction prototype, plus Lab 03 fixed synthetic Linux container
-probes with host fixture checks and shared egress isolation. See [evidence](evidence.md) for what was actually run.
+probes with host fixture checks and shared egress isolation. Lab 04 introduces an in-process authority engine with task grants and single-use approval. See [evidence](evidence.md) for what was actually run.
 
 ## Next: prove three harder boundaries
 
 | Priority | Experiment and hypothesis | Completion gate |
 |---|---|---|
-| 1 | Per-task identity and delegation: a grant cannot be reused for another agent or task | Positive control works; wrong identity, wrong task, expired and revoked grants deny before execution |
-| 2 | Human approval: approval authorizes exactly one consequential action | Altered parameters, changed policy, expired approval and replay deny; one valid action succeeds once |
+| 1 | Durable and authenticated per-task authority (Lab 04 foundation) | Trusted session identity replaced by authenticated identity; expiry and revocation survive process restart |
+| 2 | Human approval service (Lab 04 exact approval foundation) | Real reviewer authentication and UI; atomic durable consumption; crash/retry and externally observed effects |
 | 3 | Agent Incident Black Box: move beyond the implemented in-process trace collector | Independently correlate effects; authenticate evidence; detect collector failures and missing entire requests; test stop |
 
 Each experiment must include an attack, an allowed control, an attempted bypass,
