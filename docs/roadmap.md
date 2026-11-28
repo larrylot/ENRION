@@ -1,12 +1,13 @@
 # ENRION roadmap
 
-Updated 6 November 2026. This is direction, not a delivery commitment.
+Updated 28 November 2026. This is direction, not a delivery commitment.
 
 ## Now: a small, defensible foundation
 
 Implemented: vulnerable Lab 01, defended Lab 02, synthetic fixtures, versioned lab
 policy, structured decision events, synchronous stop, regression tests, threat
-model and governance mapping. See [evidence](evidence.md) for what was actually run.
+model and governance mapping, plus the Mission Control portal and first Blackbox
+capture/reconstruction prototype. See [evidence](evidence.md) for what was actually run.
 
 ## Next: prove three harder boundaries
 
@@ -14,7 +15,7 @@ model and governance mapping. See [evidence](evidence.md) for what was actually 
 |---|---|---|
 | 1 | Per-task identity and delegation: a grant cannot be reused for another agent or task | Positive control works; wrong identity, wrong task, expired and revoked grants deny before execution |
 | 2 | Human approval: approval authorizes exactly one consequential action | Altered parameters, changed policy, expired approval and replay deny; one valid action succeeds once |
-| 3 | Agent Incident Black Box: a reviewer can reconstruct an incident from independent evidence | Every request has a terminal result or explicit uncertainty; reconstruct identity, policy, decision and effect; test collector failure and stop |
+| 3 | Agent Incident Black Box: move beyond the implemented in-process trace collector | Independently correlate effects; authenticate evidence; detect collector failures and missing entire requests; test stop |
 
 Each experiment must include an attack, an allowed control, an attempted bypass,
 a reproducible command and a written limitation. An expected result alone is not
