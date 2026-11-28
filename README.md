@@ -13,6 +13,20 @@ that authority, and which controls still work when the model makes the wrong dec
 The aim is to connect governance decisions to technical enforcement and observable
 evidence. A policy saying "do not read this" is not the same as a tool that cannot read it.
 
+## Mission Control
+
+**Never trust the agent. Verify the action.**
+
+Explore the difference between a vulnerable agent and an independently
+authorized agent in the [Mission Control browser demo](docs/index.html).
+
+To open the interactive replay locally, clone the repository and open
+`docs/index.html` in your browser. The page has no external dependencies
+and does not execute a model or access real files. It is an illustrative
+replay of the documented offline experiments, not live telemetry.
+
+For actual execution and evidence, use the commands below.
+
 ## What you can run today
 
 | Component | Current evidence | Important limit |
