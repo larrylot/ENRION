@@ -1,10 +1,14 @@
-# ENRION
-
 <p align="center">
-  <img src="assets/enrion-logo-dark.png" alt="ENRION: minimal geometric emblem and wordmark on a dark background" width="560">
+  <img src="assets/enrion-research-banner.svg" alt="ENRION — independent research. Never trust the agent. Verify the action." width="1280">
 </p>
 
-**Agent security and AI governance, tested through small, reproducible labs.**
+# ENRION · Autonomous Agent Security Lab
+
+**Independent security architecture research. Agent security, runtime enforcement and AI governance through reproducible experiments.**
+
+[Mission Control](#mission-control) · [Experiments](#what-you-can-run-today) · [Verification](docs/evidence.md) · [Threat model](docs/threat-model.md) · [Roadmap](docs/roadmap.md)
+
+[![Offline lab regression](https://github.com/larrylot/ENRION/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/larrylot/ENRION/actions/workflows/tests.yml)
 
 ENRION is an independent learning and security architecture project maintained by
 Lars Örtegren. It explores what an autonomous agent can actually do, who grants
@@ -26,6 +30,31 @@ and does not execute a model or access real files. It is an illustrative
 replay of the documented offline experiments, not live telemetry.
 
 For actual execution and evidence, use the commands below.
+
+## Research architecture
+
+```mermaid
+flowchart LR
+    U["Untrusted agent / proposal"] --> G["Core / authorization gateway"]
+    P["Governance / versioned policy"] --> G
+    G -->|ALLOW| R["Exact permitted resource"]
+    G -->|DENY| D["Reject before I/O"]
+    G --> S["Sentinel / decision events"]
+    O["Trusted operator"] -->|STOP| G
+```
+
+The diagram describes the current application-level authorization experiment,
+not process containment. Research workstreams are named below; these are not
+separate products or a claim that a full platform is implemented.
+
+| Workstream | Status | Focus |
+|---|---|---|
+| Core | Foundation | External authorization and exact resource grants |
+| Arena | Foundation | Reproducible vulnerable/defended scenarios |
+| Sentinel | Foundation | Decision events, request correlation and stop |
+| Governance | Foundation | Owner, purpose, autonomy and versioned risk-linked policy |
+| Containment | Planned | Independent process privileges and egress restrictions |
+| Blackbox | Planned | Evidence integrity and incident reconstruction |
 
 ## What you can run today
 
