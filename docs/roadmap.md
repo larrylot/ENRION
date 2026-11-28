@@ -7,7 +7,8 @@ Updated 28 November 2026. This is direction, not a delivery commitment.
 Implemented: vulnerable Lab 01, defended Lab 02, synthetic fixtures, versioned lab
 policy, structured decision events, synchronous stop, regression tests, threat
 model and governance mapping, plus the Mission Control portal and first Blackbox
-capture/reconstruction prototype. See [evidence](evidence.md) for what was actually run.
+capture/reconstruction prototype, plus Lab 03 fixed synthetic Linux container
+probes with host fixture checks and shared egress isolation. See [evidence](evidence.md) for what was actually run.
 
 ## Next: prove three harder boundaries
 
@@ -23,9 +24,8 @@ completion. Keep model behavior measurements separate from gateway tests.
 
 ## Later: contain more than a file tool
 
-* Run the agent and gateway in separate processes with separate privileges.
-* Add a disposable runtime and default denial of network egress; verify blocked
-  connections rather than inferring safety from configuration.
+* Extend the Lab 03 container experiment to an agent and gateway running in separate trust domains.
+* Extend the demonstrated fixture and network boundary to explicit workload capabilities, broader adversarial tests and resource-limit verification.
 * Integrate one real agent or MCP tool using synthetic resources and an explicit
   local authority boundary.
 * Replay prompt injection, poisoned tool output, memory poisoning and delegated

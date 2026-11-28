@@ -67,7 +67,7 @@ separate products or a claim that a full platform is implemented.
 | Arena | Foundation | Reproducible vulnerable/defended scenarios |
 | Sentinel | Foundation | Decision events, request correlation and stop |
 | Governance | Foundation | Owner, purpose, autonomy and versioned risk-linked policy |
-| Containment | Planned | Independent process privileges and egress restrictions |
+| Containment | Experimental Lab 03 | Linux container fixture permissions, non-root process and egress isolation |
 | Blackbox | Foundation | Gateway trace capture and request reconstruction; independent collection planned |
 
 ## What you can run today
@@ -76,6 +76,7 @@ separate products or a claim that a full platform is implemented.
 |---|---|---|
 | Lab 01: vulnerable file agent | Reproducible exposure of a synthetic restricted file | Offline exercise assumes a compromised model |
 | Lab 02: authorized file agent | Exact resource grants, bound lab identity, default denial | Application boundary, not an OS sandbox |
+| Lab 03: OS containment | Fixed synthetic filesystem and network probes; independent host fixture checks | Linux Docker required; no arbitrary workload or escape-resistance claim |
 | Governance configuration | Versioned owner, purpose, autonomy, resource scope and risk reference | Trusted runner loads the policy; no approval service |
 | Decision telemetry | JSON events with run, request and policy identifiers | Local sink is neither durable nor tamper resistant |
 | Stop control | Further calls are denied after operator stop | No cancellation of an operation already in progress |
@@ -109,6 +110,22 @@ These are deterministic architecture exercises, not measurements of how often a
 particular LLM follows prompt injection. Lab 01 also contains an optional live
 model exercise. That exercise uses an external API, requires separate dependencies
 and is not part of the verified offline results.
+
+## OS containment experiment
+
+[Lab 03](labs/03-os-containment/README.md) moves enforcement outside the Python
+workload. Two disposable Linux containers compare permissive and restrictive
+fixture mounts while holding non-root execution, read-only root filesystem,
+dropped capabilities and network isolation constant.
+
+```bash
+docker pull python:3.12-slim
+python labs/03-os-containment/run.py
+```
+
+The runner checks actual fixture contents from the host and records the resolved
+image ID. This is a fixed synthetic integration experiment, not a general-purpose
+sandbox, a hostile-code benchmark or a production isolation guarantee.
 
 ## Governance becomes an engineering question
 
