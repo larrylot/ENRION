@@ -27,10 +27,21 @@ execution, observable effects and explicit governance. Every experiment uses
 synthetic data and distinguishes observed evidence from assumptions.
 
 <p align="center">
-  <img src="assets/enrion-research-index.svg" alt="Three implemented labs; 45 tests passed in a Linux CI run; 18 of 18 containment probe outcomes; seven gateway events. Observed 28 November 2026." width="1280">
+  <img src="assets/enrion-research-index.svg" alt="Three implemented labs at the recorded Lab 03 snapshot; 45 tests passed in a Linux CI run; 18 of 18 containment probe outcomes; seven gateway events. Observed 28 November 2026." width="1280">
 </p>
 
 [45-test CI run and containment capture](https://github.com/larrylot/ENRION/actions/runs/46164072980/job/141037603115) · [Gateway trace capture](https://github.com/larrylot/ENRION/actions/runs/46163320256/job/141035261041) · [Verification record](docs/evidence.md)
+
+## New infrastructure: Authority Engine
+
+[Lab 04 — Authority Engine](labs/04-authority-engine/README.md) implements task-bound, time-limited grants and one-use approvals for a synthetic consequential action. Policy epoch changes, revocation and operator stop invalidate authority. The concurrency experiment challenges eight simultaneous uses of the same approval.
+
+```bash
+python labs/04-authority-engine/offline_demo.py
+python -m unittest discover -s tests -p test_authority.py -v
+```
+
+This is a trusted in-process reference monitor; authenticated sessions, persistent replay protection, independent process enforcement and external effects remain future work. The research graphic above records the earlier Lab 03 evidence snapshot.
 
 ## Mission Control
 
@@ -57,6 +68,7 @@ backend or external dependency is required for the portal.
 | **01 / Vulnerable agent** | Synthetic restricted file exposed when an unsafe request is executed | [Lab 01](labs/01-vulnerable-file-agent/README.md) |
 | **02 / External authority** | Allowed read succeeds; restricted and post-stop requests denied | [Lab 02](labs/02-authorized-file-agent/README.md) |
 | **03 / OS containment** | 18 of 18 expected probe outcomes; contained fixture writes and restricted reads blocked | [Lab 03](labs/03-os-containment/README.md) |
+| **04 / Authority Engine** | Task-bound grants, exact one-use approvals and concurrent replay test | [Lab 04](labs/04-authority-engine/README.md) |
 
 ### Reproduce the failure and defense
 
@@ -109,11 +121,12 @@ controls; it is not yet an integrated model-to-container runtime.
 | Research workstream | Current state |
 |---|---|
 | **Core** | Exact grants, bound identity, default denial |
-| **Arena** | Three reproducible synthetic labs |
+| **Arena** | Four reproducible synthetic labs |
 | **Sentinel** | Structured decision events and operator stop |
 | **Blackbox** | Captured gateway events, request reconstruction and uncertainty |
 | **Containment** | Linux container fixture and network experiment |
 | **Governance** | Versioned purpose, owner, autonomy, risk and resource grants |
+| **Authority** | In-process task grants, exact approvals, expiry, revocation and policy epochs |
 
 ## Research notes
 
@@ -122,8 +135,7 @@ controls; it is not yet an integrated model-to-container runtime.
 | RN-001 | Is an authorization decision evidence of execution? | [Evidence is not authority](docs/blackbox.md) |
 | LAB-003 | What can a workload do when the OS enforces fixture and network boundaries? | [OS containment](labs/03-os-containment/README.md) |
 
-Further work: per-task authority, one-time human approvals, independent evidence
-collection, broader containment tests and a real agent integration. See the
+Further work: authenticated and durable authority service, actual human approval UI, independent evidence collection, broader containment tests and a real agent integration. See the
 [research roadmap](docs/roadmap.md) for completion gates.
 
 ## Assurance, not marketing
