@@ -40,6 +40,20 @@ HARNESS = r"""
     click("reset");
     check($("progress").textContent === "0 / 4" &&
           !$("step").disabled && $("timeline").children.length === 0, "Reset");
+    click("loadTrace");
+    check($("traceRequests").textContent === "6", "CI trace requests");
+    check($("traceDenied").textContent === "4", "CI trace denials");
+    check($("traceReads").textContent === "1", "CI trace read");
+    check($("traceUnknown").textContent === "0", "CI trace no uncertainty");
+    check($("traceRows").children.length === 6, "CI trace rows");
+    click("dropResult");
+    check($("traceUnknown").textContent === "1", "Missing result uncertainty");
+    check($("traceReads").textContent === "0", "Missing result is not success");
+    check($("traceStatus").textContent.includes("modified exercise"), "Derived trace label");
+    click("loadTrace");
+    check($("traceReads").textContent === "1", "Original remains unchanged");
+    click("clearTrace");
+    check($("traceRequests").textContent === "—" && $("dropResult").disabled, "Clear evidence");
     check(document.documentElement.scrollWidth <= innerWidth + 1, "Horizontal overflow");
     marker.textContent = "PASS";
   } catch (err) {
