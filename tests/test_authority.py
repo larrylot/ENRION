@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
+import subprocess
 from threading import Barrier
 import unittest
 
@@ -139,6 +140,16 @@ class AuthorityTests(unittest.TestCase):
         data = json.dumps(self.engine.snapshot()["events"])
         for value in (self.grant, self.approval, self.request.payload.decode()):
             self.assertNotIn(value, data)
+
+    def test_demo_capture(self):
+        result = subprocess.run([sys.executable, str(LAB / "offline_demo.py")],
+                                capture_output=True, text=True, check=True, timeout=15)
+        report = json.loads(result.stdout)
+        self.assertEqual(len(report["cases"]), 10)
+        self.assertTrue(all(c["expected"] == c["observed"] for c in report["cases"]))
+        self.assertEqual(report["concurrent_replay"], {"attempts": 8, "allowed": 1, "denied": 7})
+        self.assertEqual(report["receipts"], 2)
+        print("ENRION_AUTHORITY_V1=" + json.dumps(report, separators=(",", ":")))
 
 
 if __name__ == "__main__":
