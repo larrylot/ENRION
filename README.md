@@ -26,8 +26,22 @@ authorized agent in the [Mission Control browser demo](docs/index.html).
 
 To open the interactive replay locally, clone the repository and open
 `docs/index.html` in your browser. The page has no external dependencies
-and does not execute a model or access real files. It is an illustrative
-replay of the documented offline experiments, not live telemetry.
+and does not execute a model or access real files. The interactive scenario is an illustrative replay, not live telemetry. The
+Blackbox inspector also loads a real, provenance-linked CI capture or imports a
+local trace produced by the gateway.
+
+**Blackbox evidence capture** runs actual Lab 02 gateway calls and reconstructs
+request outcomes. Its built-in CI trace contains seven events from six requests:
+one reported successful read, four denied requests and one operator stop.
+
+```bash
+python labs/02-authorized-file-agent/blackbox.py --output trace.json
+python labs/02-authorized-file-agent/blackbox.py --inspect trace.json
+```
+
+Open the portal and load the real CI capture, import your own synthetic trace,
+or remove a terminal event in the exercise to see why an ALLOW without a RESULT
+must remain uncertain. See the [Blackbox research note](docs/blackbox.md).
 
 For actual execution and evidence, use the commands below.
 
@@ -54,7 +68,7 @@ separate products or a claim that a full platform is implemented.
 | Sentinel | Foundation | Decision events, request correlation and stop |
 | Governance | Foundation | Owner, purpose, autonomy and versioned risk-linked policy |
 | Containment | Planned | Independent process privileges and egress restrictions |
-| Blackbox | Planned | Evidence integrity and incident reconstruction |
+| Blackbox | Foundation | Gateway trace capture and request reconstruction; independent collection planned |
 
 ## What you can run today
 
