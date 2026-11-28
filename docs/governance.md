@@ -19,10 +19,10 @@ exercise is separate and does use an external API.
 | Governance concern | Present implementation | Remaining work |
 |---|---|---|
 | Purpose and owner | Required fields in policy.json | Independent approval and accountable review |
-| Autonomy and scope | Only local reads and exact resource grants | Per-task delegation and expiry |
+| Autonomy and scope | Lab 02 exact local reads; Lab 04 bounded task grants and expiry | Authenticated delegation chains and cross-process enforcement |
 | Risk linkage | R-01 referenced in policy and events | Reviewed risk acceptance and evidence history |
 | Policy versioning | Git history, version and configuration digest | Signed decisions and authorized release process |
-| Human oversight | Operator can stop future gateway calls | Approvals bound to exact actions; no replay |
+| Human oversight | Lab 02 operator stop; Lab 04 trusted reviewer approval bound to exact request, single-use in one process | Actual human approval UI and durable distributed replay protection |
 | Changes | Regression tests can be rerun | Reviewed model/tool/policy changes and retained reports |
 | Exceptions | No exception or override request API | Explicit owner, rationale and expiry if introduced |
 | Incident evidence | Correlated decisions and results | Independent durable collector and recovery drill |
@@ -46,9 +46,7 @@ This is a learning procedure, not a verified enterprise incident response proces
 
 ## Future governance experiments
 
-Bind a human approval to agent identity, action, resource, policy digest, expiry and
-single use. Deny altered or replayed approvals. Then test what happens if the audit
-collector fails, credentials expire or the operator stops the agent during a call.
+[Lab 04](../labs/04-authority-engine/README.md) tests exact request approval, identity and task binding, policy epoch, expiry, revocation and single use. It uses a trusted reviewer label, not an authenticated human. Future work binds approvals to authenticated human identity and durable policy evidence, and tests audit collector failure, crash/retry and external effects.
 
 Policy change monitoring could later turn a provider terms change into a review
 task. It should never silently widen agent permissions or be described as a legal
