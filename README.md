@@ -5,6 +5,7 @@
 <p align="center"><strong>Independent research into the security of autonomous AI systems.</strong></p>
 
 <p align="center">
+  <a href="docs/quickstart.md"><strong>Start Here / Tester Guide</strong></a> ·
   <a href="#mission-control">Mission Control</a> ·
   <a href="#experiments">Experiments</a> ·
   <a href="#architecture">Architecture</a> ·
@@ -16,6 +17,10 @@
   <a href="https://github.com/larrylot/ENRION/actions/workflows/tests.yml"><img alt="Offline regression CI" src="https://github.com/larrylot/ENRION/actions/workflows/tests.yml/badge.svg?branch=main"></a>
   <a href="docs/threat-model.md"><img alt="Research prototype, threat model documented" src="assets/research-status.svg"></a>
 </p>
+
+## Try ENRION
+
+**[Start here: step-by-step tester guide](docs/quickstart.md)** — download the ZIP, open Mission Control in a browser, or run the local experiments on Windows, Linux or macOS. No API key is required for the offline labs. Only the optional Lab 01 exercise connects a real model; the security labs are not yet an integrated live-agent platform.
 
 ## The research question
 
