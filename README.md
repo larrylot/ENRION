@@ -27,21 +27,21 @@ execution, observable effects and explicit governance. Every experiment uses
 synthetic data and distinguishes observed evidence from assumptions.
 
 <p align="center">
-  <img src="assets/enrion-research-index.svg" alt="Three implemented labs at the recorded Lab 03 snapshot; 45 tests passed in a Linux CI run; 18 of 18 containment probe outcomes; seven gateway events. Observed 28 November 2026." width="1280">
+  <img src="assets/enrion-research-index.svg" alt="Four implemented labs; 67 tests passed in a Linux CI run; 18 of 18 containment probe outcomes; seven gateway events. Observed 28 November 2026." width="1280">
 </p>
 
-[45-test CI run and containment capture](https://github.com/larrylot/ENRION/actions/runs/46164072980/job/141037603115) · [Gateway trace capture](https://github.com/larrylot/ENRION/actions/runs/46163320256/job/141035261041) · [Verification record](docs/evidence.md)
+[67-test CI run and authority capture](https://github.com/larrylot/ENRION/actions/runs/46164669214/job/141039441693) · [45-test CI run and containment capture](https://github.com/larrylot/ENRION/actions/runs/46164072980/job/141037603115) · [Gateway trace capture](https://github.com/larrylot/ENRION/actions/runs/46163320256/job/141035261041) · [Verification record](docs/evidence.md)
 
 ## New infrastructure: Authority Engine
 
-[Lab 04 — Authority Engine](labs/04-authority-engine/README.md) implements task-bound, time-limited grants and one-use approvals for a synthetic consequential action. Policy epoch changes, revocation and operator stop invalidate authority. The concurrency experiment challenges eight simultaneous uses of the same approval.
+[Lab 04 — Authority Engine](labs/04-authority-engine/README.md) implements task-bound, time-limited grants and one-use approvals for a synthetic consequential action. Policy epoch changes, revocation and operator stop invalidate authority. The recorded concurrency experiment challenged eight simultaneous uses of the same approval: one allowed execution and seven denials.
 
 ```bash
 python labs/04-authority-engine/offline_demo.py
 python -m unittest discover -s tests -p test_authority.py -v
 ```
 
-This is a trusted in-process reference monitor; authenticated sessions, persistent replay protection, independent process enforcement and external effects remain future work. The research graphic above records the earlier Lab 03 evidence snapshot.
+This is a trusted in-process reference monitor; authenticated sessions, persistent replay protection, independent process enforcement and external effects remain future work. The research graphic summarizes the recorded experiments.
 
 ## Mission Control
 
