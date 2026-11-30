@@ -20,6 +20,12 @@
 
 ## Try ENRION
 
+**New development slice:** [local runtime alpha](docs/local-alpha.md) connects
+operator approval, durable authority, a Docker file tool and result evidence.
+It has deterministic demo and optional live-model modes. Linux and Docker are
+required. See the guide for verification status and limitations; this is not
+yet the completed platform.
+
 **[Start here: step-by-step tester guide](docs/quickstart.md)** — download the ZIP, open Mission Control in a browser, or run the local experiments on Windows, Linux or macOS. No API key is required for the offline labs. Only the optional Lab 01 exercise connects a real model; the security labs are not yet an integrated live-agent platform.
 
 ## The research question
