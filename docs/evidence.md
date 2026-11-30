@@ -1,5 +1,31 @@
 # Verification record
 
+## Integrated local runtime slice: 30 November 2026
+
+Source commit `379128af4f6dcaccff4255b8bc7bcf260c333bd2` on the
+`feat/local-alpha-runtime` branch, proposed in [PR 10](https://github.com/larrylot/ENRION/pull/10).
+[CI run 46494888682](https://github.com/larrylot/ENRION/actions/runs/46494888682)
+completed successfully in all five jobs: Windows and Linux Python 3.11/3.12
+regression, plus the dedicated Linux Docker integration.
+The [alpha container job](https://github.com/larrylot/ENRION/actions/runs/46494888682/job/142117006700)
+ran the 19 runtime tests with real Docker integration explicitly enabled.
+
+The tests cover one allowed synthetic read, denial before dispatch, exact
+operator approval, persistent consumption across reopen, eight concurrent
+connections with one consumption, expiry, policy changes, persistent stop,
+audit failure and explicit uncertainty after interruption. The model loop is
+tested with a stub, not a real provider. No live model run is claimed.
+
+Locally, 18 new tests passed and the real Docker test was skipped because Docker
+was unavailable. Full local regression also hit failures in the existing portal
+smoke test because the installed Chromium launcher had no browser binary. These
+local limitations are not reported as passes. CI verified the unchanged portal
+and the real container path separately. See [runtime guide](local-alpha.md).
+
+These are narrow fixture results, not proof of arbitrary workload isolation,
+independent audit integrity or production readiness. Subsequent documentation
+changes do not change the source revision named above.
+
 Date: 6 November 2026. Execution: local Linux, CPython 3.12.14.
 Original vulnerable baseline: commit `d8352be66712bebc5076187eb37eb428e3ce9a9c`.
 The defended implementation and tests are introduced together with this record.
